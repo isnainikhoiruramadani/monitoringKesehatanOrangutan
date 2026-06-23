@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitoring Kesehatan Orangutan — Orangutan Haven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Tekstur kanopi daun di latar -->
+  <div class="canopy-overlay" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Catatan Lapangan &mdash; Konservasi Satwa</p>
+      <h1>Monitoring Kesehatan<br>Orangutan</h1>
+      <p class="hero-sub">Orangutan Haven, Sumatera Utara</p>
+
+      <div class="hero-stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="92" height="92">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="60" y="48" text-anchor="middle" font-size="9" letter-spacing="2" fill="currentColor" font-family="Inter, sans-serif">SUAKA</text>
+          <text x="60" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="Fraunces, serif">OUH</text>
+          <text x="60" y="82" text-anchor="middle" font-size="7" letter-spacing="1.5" fill="currentColor" font-family="Inter, sans-serif">SUMATERA</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="team-strip">
+      <span class="team-label">Tim Peneliti &mdash; Kelompok Pemburu Diskon</span>
+      <ul class="team-list">
+        <li>Haikel Stepanus Milala</li>
+        <li>Baginda Tua Siagian</li>
+        <li>Chindy Siahaan</li>
+        <li>Isnaini Khoiru Ramadani</li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ===== Intro ===== -->
+    <section class="intro">
+      <h2 class="section-title"><span class="leaf-mark">01</span>Tentang Suaka</h2>
+      <p>Orangutan Haven menampung individu-individu orangutan Sumatera yang tidak lagi dapat dilepasliarkan
+        akibat luka, trauma, atau kebutaan dari hasil perdagangan satwa ilegal dan konflik dengan manusia.
+        Setiap individu dipantau secara berkala untuk memastikan kondisi fisik dan nafsu makannya tetap terjaga.</p>
+    </section>
+
+    <!-- ===== Form Input ===== -->
+    <section class="card form-card">
+      <h2 class="section-title"><span class="leaf-mark">02</span>Tambah Catatan Pemantauan</h2>
+
+      <form id="formMonitoring" class="form-grid">
+        <div class="field">
+          <label for="nama">Nama Orangutan</label>
+          <input type="text" id="nama" placeholder="Contoh: Ginting">
+        </div>
+
+        <div class="field">
+          <label for="umur">Umur (tahun)</label>
+          <input type="number" id="umur" placeholder="Contoh: 15" min="0">
+        </div>
+
+        <div class="field">
+          <label for="nafsuMakan">Status Nafsu Makan</label>
+          <select id="nafsuMakan">
+            <option value="Baik">Baik</option>
+            <option value="Kurang">Kurang</option>
+          </select>
+        </div>
+
+        <div class="field field-wide">
+          <label for="catatan">Catatan Tambahan (opsional)</label>
+          <input type="text" id="catatan" placeholder="Kondisi, perilaku, atau hal yang perlu diperhatikan">
+        </div>
+
+        <button type="submit" class="btn-submit">Simpan Catatan</button>
+      </form>
+    </section>
+
+    <!-- ===== Data Monitoring ===== -->
+    <section class="records-section">
+      <h2 class="section-title"><span class="leaf-mark">03</span>Data Monitoring Individu</h2>
+      <p class="records-intro">Tujuh ekor &mdash; tiap kartu berikut adalah satu berkas individu di suaka.</p>
+
+      <div class="records-grid" id="recordsGrid">
+
+        <!-- Dina -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="dinaa.jpg.jpeg" alt="Dina, orangutan betina">
+            <span class="status-chip status-perlu">Buta</span>
+          </div>
+          <div class="record-body">
+            <h3>Dina <span class="gender">Betina</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>11 tahun &middot; lahir ±2015</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Penyelamatan</dt><dd>27 Juli 2016</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Dina</summary>
+              <p>Dina diselamatkan dari perdagangan satwa liar ilegal pada 27 Juli 2016 saat masih bayi, kurang dari 1 tahun. Ketika tiba di SOCP, ia didiagnosis malaria yang menyebabkan infeksi otak dan hampir melumpuhkan tubuhnya dari leher ke bawah.</p>
+              <p>Setelah berbulan-bulan perawatan intensif, ia pulih sepenuhnya secara fisik, namun penglihatannya tidak pernah kembali dan ia tetap hampir buta total. Para penjaga terus melatih kemampuannya, dan kini ia menikmati kehidupan baru di Suaka &mdash; senang bergelantungan di jembatan dan bermain air saat cuaca panas.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Dek Nong -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="Dek Nong.png" alt="Dek Nong, orangutan betina">
+            <span class="status-chip status-waspada">Artritis</span>
+          </div>
+          <div class="record-body">
+            <h3>Dek Nong <span class="gender">Betina</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>27 tahun &middot; lahir ±1999</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Penyelamatan</dt><dd>7 September 2007</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Dek Nong</summary>
+              <p>Diselamatkan tahun 2007 sebagai hewan peliharaan ilegal dan dilepasliarkan setahun kemudian, Dek Nong mengalami kelumpuhan misterius pada 2009. Ia pulih dengan baik, meski pergelangan tangan kirinya tetap bengkok dan beberapa sendi lain masih sedikit bermasalah.</p>
+              <p>Ia dikenal sangat cerdas dan ingin tahu, selalu memperhatikan aktivitas di sekitar lembah pulau. Saat pertama kali diizinkan keluar ke pulau, ia menjelajahi jembatan, menara, dan keranjang dengan hati-hati, menikmati kebebasan barunya.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Lewis -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="Lewis.png" alt="Lewis, orangutan jantan">
+            <span class="status-chip status-perlu">Buta</span>
+          </div>
+          <div class="record-body">
+            <h3>Lewis <span class="gender">Jantan</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>25 tahun &middot; lahir ±1991</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Penyelamatan</dt><dd>30 Agustus 2016</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Lewis</summary>
+              <p>Lewis pulih dari trauma akibat ditembak 40 kali oleh petani di tepi hutan, dan pertama kali mendapat perawatan di Pusat Karantina dan Rehabilitasi SOCP. Bertubuh tinggi dengan lengan sangat panjang, ia kadang berjalan tegak dengan dua kaki, sangat menyerupai manusia.</p>
+              <p>Kini ia menikmati babak baru hidupnya di Orangutan Haven. Kepindahannya ke pulau berlangsung tenang dan penuh rasa ingin tahu &mdash; ia melambaikan tangan ke sekeliling untuk meraba lingkungan barunya.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Leuser -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="Lesuser.png" alt="Leuser, orangutan jantan">
+            <span class="status-chip status-perlu">Buta</span>
+          </div>
+          <div class="record-body">
+            <h3>Leuser <span class="gender">Jantan</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>27 tahun &middot; lahir ±1999</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Penyelamatan</dt><dd>20 Februari 2004</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Leuser</summary>
+              <p>Leuser disita sebagai hewan peliharaan ilegal pada usia sekitar 5 tahun dan dilepasliarkan di Taman Nasional Bukit Tigapuluh setahun kemudian. Setelah hidup liar selama beberapa tahun, ia ditembak 62 kali oleh penduduk desa hingga buta total dan tak lagi mampu mencari makan sendiri di hutan.</p>
+              <p>Ia menjadi orangutan pertama yang diizinkan keluar ke pulau di Suaka, dan begitu senangnya hingga tidak kembali ke kandang selama 6 minggu. Kini ia mendapat kesempatan ketiga untuk hidup damai, memanjat tali dan kayu di pulaunya.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Fahzren -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="fahzren.jpg.jpeg" alt="Fahzren, orangutan jantan">
+            <span class="status-chip status-waspada">Adaptasi</span>
+          </div>
+          <div class="record-body">
+            <h3>Fahzren <span class="gender">Jantan</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>28 tahun &middot; lahir ±1998</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Pemulangan</dt><dd>9 Oktober 2013</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Fahzren</summary>
+              <p>Diselundupkan ke Malaysia saat bayi, Fahzren dibesarkan untuk tampil dalam "pertunjukan hewan" &mdash; mengendarai sepeda, bermain golf, dan sejenisnya. Aturan perdagangan satwa internasional mewajibkan ia dipulangkan ke Indonesia pada 2013.</p>
+              <p>Karena sudah menjadi jantan dewasa yang besar dan terlalu terbiasa dengan manusia, ia dinilai tidak mungkin lagi bertahan di alam liar dan berpotensi membahayakan jika bertemu orang di hutan. Ia kini tinggal di Suaka, jauh lebih tenang dibanding sebelumnya, meski sesekali masih suka "pamer" menunjukkan dirinya yang dominan.</p>
+            </details>
+          </div>
+        </article>
+
+        <!-- Krismon -->
+        <article class="record-card">
+          <div class="record-photo">
+            <img src="Krismon.png" alt="Krismon, orangutan jantan">
+            <span class="status-chip status-waspada">Pemulihan</span>
+          </div>
+          <div class="record-body">
+            <h3>Krismon <span class="gender">Jantan</span></h3>
+            <dl class="record-stats">
+              <div><dt>Umur</dt><dd>30 tahun &middot; lahir ±1996</dd></div>
+              <div><dt>Nafsu makan</dt><dd>Baik</dd></div>
+              <div><dt>Penyelamatan</dt><dd>30 Mei 2016</dd></div>
+            </dl>
+            <details class="record-story">
+              <summary>Baca kisah Krismon</summary>
+              <p>Disita tahun 2016 sebagai hewan peliharaan ilegal, Krismon telah dikurung 19 tahun dalam kandang logam yang hanya sedikit lebih besar dari tubuhnya &mdash; namanya sendiri merujuk pada "Krisis Moneter" 1997. Kandang akhirnya harus dibongkar agar ia bisa dikeluarkan.</p>
+              <p>Bertahun-tahun di ruang sempit membuatnya mengalami kelemahan fisik dan mental yang berat. Ia kini berlatih rutin dengan perawatnya layaknya fisioterapi, dan secara bertahap mulai terbiasa beraktivitas di luar ruangan, memanjat tali dan menara dengan rasa percaya diri yang terus tumbuh.</p>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Disusun untuk tugas mata kuliah &mdash; Informatika, Universitas Satya Terra Bhinneka</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

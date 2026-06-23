@@ -1,0 +1,488 @@
+/* =========================================================
+   MONITORING KESEHATAN ORANGUTAN — ORANGUTAN HAVEN
+   Palet: kanopi hijau tua, lumut, kulit kayu cokelat, krem kertas
+   ========================================================= */
+
+:root {
+  --canopy-deep:   #1d3324;   /* hijau tua kanopi, hampir hitam */
+  --moss:          #3f6b3f;   /* hijau lumut, aksen sedang */
+  --moss-light:    #6f9b5e;   /* hijau daun muda */
+  --bark:          #6b4a2f;   /* cokelat kulit kayu */
+  --bark-deep:     #432f20;   /* cokelat tanah, gelap */
+  --paper:         #f3ecda;   /* krem kertas lapangan */
+  --paper-dim:     #e8dec3;   /* krem sedikit lebih gelap untuk garis/border */
+  --ink:           #2b2418;   /* hampir hitam kecoklatan, untuk teks */
+  --gold:          #b88a3f;   /* aksen emas/matahari tembus kanopi */
+  --ok:            #3f6b3f;
+  --warn:          #9c5a2a;
+  --danger:        #8a3a2c;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ---------- tekstur kanopi latar belakang ---------- */
+.canopy-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.05;
+  background-image:
+    radial-gradient(circle at 20% 20%, var(--moss) 0, transparent 35%),
+    radial-gradient(circle at 80% 0%, var(--bark) 0, transparent 30%),
+    radial-gradient(circle at 60% 80%, var(--moss-light) 0, transparent 40%);
+}
+
+a { color: inherit; }
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  position: relative;
+  background: linear-gradient(165deg, var(--canopy-deep) 0%, #234430 55%, var(--bark-deep) 100%);
+  color: var(--paper);
+  padding: 64px 24px 0;
+  overflow: hidden;
+}
+
+.hero::before {
+  /* siluet dedaunan dekoratif */
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(184,138,63,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  color: var(--moss-light);
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 6vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  margin-top: 14px;
+  font-size: 1.05rem;
+  color: var(--paper-dim);
+  letter-spacing: 0.3px;
+}
+
+.hero-stamp {
+  color: var(--gold);
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 0;
+  opacity: 0.92;
+}
+
+.team-strip {
+  max-width: 880px;
+  margin: 40px auto 0;
+  border-top: 1px solid rgba(243,236,218,0.18);
+  padding: 22px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 10px 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.team-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--moss-light);
+  width: 100%;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.team-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--paper-dim);
+}
+
+.team-list li {
+  position: relative;
+}
+
+.team-list li:not(:last-child)::after {
+  content: "·";
+  margin-left: 20px;
+  color: var(--gold);
+}
+
+/* =========================================================
+   LAYOUT UMUM
+   ========================================================= */
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 56px 24px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+  color: var(--canopy-deep);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.leaf-mark {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: var(--moss);
+  color: var(--paper);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.intro {
+  max-width: 720px;
+  margin-bottom: 44px;
+}
+
+.intro p {
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+/* =========================================================
+   KARTU FORM
+   ========================================================= */
+.card,
+.form-card {
+  background: #fffdf6;
+  border: 1px solid var(--paper-dim);
+  border-radius: 14px;
+  padding: 30px 32px;
+  box-shadow: 0 10px 28px -14px rgba(43, 36, 24, 0.35);
+  margin-bottom: 48px;
+  position: relative;
+}
+
+.form-card::before {
+  /* jepitan clipboard di atas kartu */
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 22px;
+  background: var(--bark);
+  border-radius: 6px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.25);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 22px;
+  margin-top: 6px;
+}
+
+.field { display: flex; flex-direction: column; }
+.field-wide { grid-column: 1 / -1; }
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bark-deep);
+  margin-bottom: 7px;
+  letter-spacing: 0.2px;
+}
+
+.field input,
+.field select {
+  padding: 11px 13px;
+  border: 1.5px solid var(--paper-dim);
+  border-radius: 8px;
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--moss);
+  background: #fffdf6;
+}
+
+.btn-submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 4px;
+  padding: 13px 28px;
+  border: none;
+  border-radius: 8px;
+  background: var(--moss);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover { background: var(--canopy-deep); }
+.btn-submit:active { transform: translateY(1px); }
+
+/* =========================================================
+   GRID CATATAN INDIVIDU
+   ========================================================= */
+.records-intro {
+  color: var(--bark-deep);
+  margin-bottom: 28px;
+  font-size: 0.98rem;
+}
+
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 26px;
+}
+
+.record-card {
+  background: #fffdf6;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--paper-dim);
+  box-shadow: 0 10px 24px -16px rgba(43,36,24,0.4);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.record-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px -16px rgba(43,36,24,0.45);
+}
+
+.record-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bark-deep);
+}
+
+.record-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.status-chip {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 5px 11px;
+  border-radius: 100px;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+.status-sehat   { background: var(--ok); }
+.status-waspada { background: var(--warn); }
+.status-perlu   { background: var(--danger); }
+
+.record-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.record-body h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: var(--canopy-deep);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gender {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--bark);
+  background: var(--paper);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.record-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+  border-top: 1px dashed var(--paper-dim);
+  padding-top: 12px;
+}
+
+.record-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+
+.record-stats dt { color: var(--bark); font-weight: 600; }
+.record-stats dd { color: var(--ink); text-align: right; }
+
+.record-story {
+  margin-top: auto;
+  border-top: 1px dashed var(--paper-dim);
+  padding-top: 12px;
+}
+
+.record-story summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--moss);
+  list-style: none;
+  position: relative;
+  padding-left: 18px;
+}
+
+.record-story summary::before {
+  content: "🌿";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  font-size: 0.8rem;
+}
+
+.record-story[open] summary { color: var(--canopy-deep); }
+
+.record-story p {
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-top: 10px;
+}
+
+.record-story p + p { margin-top: 8px; }
+
+/* kartu yang ditambahkan lewat form */
+.record-card.is-new .record-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--moss) 0%, var(--canopy-deep) 100%);
+}
+
+.record-card.is-new .record-photo svg {
+  width: 56px;
+  height: 56px;
+  color: var(--paper-dim);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  text-align: center;
+  padding: 30px 20px 40px;
+  color: var(--bark-deep);
+  font-size: 0.82rem;
+  background: var(--paper-dim);
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 720px) {
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .field-wide { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  .hero { padding: 48px 18px 0; }
+  .form-grid { grid-template-columns: 1fr; }
+  .container { padding: 40px 16px 16px; }
+  .card, .form-card { padding: 24px 20px; }
+}
+
+/* focus visibility */
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
